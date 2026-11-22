@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IRCTC Booking Autofill</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body data-mode="popup">
+    <div class="app">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">IR</div>
+          <div class="brand-text">
+            <h1>IRCTC Autofill</h1>
+            <p>Beta booking assistant</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span id="page-pill" class="pill pill-muted">Checking page…</span>
+          <button
+            type="button"
+            class="icon-btn"
+            data-action="open-dashboard"
+            title="Open the full dashboard"
+            aria-label="Open the full dashboard"
+          >
+            ⤢
+          </button>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="Sections">
+        <button type="button" class="tab is-active" role="tab" data-tab="dashboard" aria-selected="true">
+          <span class="tab-icon">▦</span> Dashboard
+        </button>
+        <button type="button" class="tab" role="tab" data-tab="journeys" aria-selected="false">
+          <span class="tab-icon">⇄</span> Journeys
+        </button>
+        <button type="button" class="tab" role="tab" data-tab="passengers" aria-selected="false">
+          <span class="tab-icon">☺</span> Passengers
+        </button>
+        <button type="button" class="tab" role="tab" data-tab="contacts" aria-selected="false">
+          <span class="tab-icon">✉</span> Contacts
+        </button>
+        <button type="button" class="tab" role="tab" data-tab="preferences" aria-selected="false">
+          <span class="tab-icon">⚙</span> Preferences
+        </button>
+        <button type="button" class="tab" role="tab" data-tab="autofill" aria-selected="false">
+          <span class="tab-icon">⚡</span> Autofill
+        </button>
+        <button type="button" class="tab" role="tab" data-tab="settings" aria-selected="false">
+          <span class="tab-icon">☰</span> Settings
+        </button>
+      </nav>
+
+      <main id="main" class="main">
+        <section class="panel" data-panel="dashboard" aria-labelledby="dashboard-heading">
+          <div id="dashboard-content"></div>
+        </section>
+
+        <section class="panel" data-panel="journeys" aria-labelledby="journeys-heading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="journeys-heading">Journey profiles</h2>
+              <p class="muted">Saved routes, dates, quotas and train preferences.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-action="add-journey">+ Add journey</button>
+          </div>
+          <div id="journey-list" class="stack"></div>
+        </section>
+
+        <section class="panel" data-panel="passengers" aria-labelledby="passengers-heading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="passengers-heading">Passenger profiles</h2>
+              <p class="muted">Select the people travelling on this booking.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-action="add-passenger">+ Add passenger</button>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn btn-small" data-action="select-all-passengers">Select all</button>
+            <button type="button" class="btn btn-small" data-action="clear-passengers">Clear selection</button>
+            <button type="button" class="btn btn-small" data-action="save-group">Save selection as group</button>
+            <span id="passenger-count" class="muted"></span>
+          </div>
+          <div id="group-list" class="group-list"></div>
+          <div id="passenger-list" class="stack"></div>
+        </section>
+
+        <section class="panel" data-panel="contacts" aria-labelledby="contacts-heading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="contacts-heading">Contact details</h2>
+              <p class="muted">Mobile number and e-mail used for this booking.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-action="add-contact">+ Add contact</button>
+          </div>
+          <div id="contact-list" class="stack"></div>
+        </section>
+
+        <section class="panel" data-panel="preferences" aria-labelledby="preferences-heading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="preferences-heading">Booking preferences</h2>
+              <p class="muted">Applied only when the matching control exists on IRCTC.</p>
+            </div>
+          </div>
+          <div id="preferences-form-wrap"></div>
+        </section>
+
+        <section class="panel" data-panel="autofill" aria-labelledby="autofill-heading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="autofill-heading">Autofill controls</h2>
+              <p class="muted">Fill the page you are on. Nothing is ever submitted.</p>
+            </div>
+            <button type="button" class="btn btn-small" data-action="refresh-status">Refresh status</button>
+          </div>
+          <div id="autofill-status"></div>
+          <div id="autofill-actions" class="action-grid"></div>
+          <div id="autofill-results"></div>
+        </section>
+
+        <section class="panel" data-panel="settings" aria-labelledby="settings-heading" hidden>
+          <div class="section-head">
+            <div>
+              <h2 id="settings-heading">Settings</h2>
+              <p class="muted">Behaviour, safety switches and local data.</p>
+            </div>
+          </div>
+          <div id="settings-form-wrap"></div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>Local-only data</span>
+        <span>No analytics</span>
+        <span>No auto-submit</span>
+        <span>CAPTCHA / OTP / payment stay manual</span>
+      </footer>
+    </div>
+
+    <div id="modal-root" class="modal-root" hidden></div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="../utils/browser-api.js"></script>
+    <script src="../utils/storage.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
